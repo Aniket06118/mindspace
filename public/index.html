@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14261b">
+  <title>MindSpace</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <p class="brand">MindSpace</p>
+    <nav id="menu" aria-label="Screens" hidden>
+      <a href="#today">Today</a>
+      <a href="#week">Week</a>
+      <a href="#backlog">Backlog</a>
+    </nav>
+    <button id="install" class="quiet" hidden>Install app</button>
+    <button id="logout" class="quiet" hidden>Log out</button>
+  </aside>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+    <section id="login" hidden>
+      <h1>Log in</h1>
+      <form id="login-form" class="card">
+        <input type="text" name="username" value="me" autocomplete="username" hidden>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+    <div id="screen" hidden></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mindspace",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/mcp"] },
+  // Checks for due reminders every minute.
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true },
+  "secrets": { "required": ["APP_PASSWORD", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "MCP_KEY"] },
+  "d1_databases": [
+    // "npm run setup" replaces this placeholder id with your real database id.
+    { "binding": "DB", "database_name": "mindspace", "database_id": "fe478d70-d0e4-497c-82cb-303a99a8a260" }
+  ]
+}
