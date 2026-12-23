@@ -50,7 +50,17 @@ export const fmtDate = (date, options = { weekday: "long", day: "numeric", month
 export const istToday = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 export const toHHMM = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 export const fromHHMM = (s) => (s ? Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5)) : null);
-export const timeRange = (i) => (i.start_min === null ? "Any time" : `${toHHMM(i.start_min)}–${toHHMM(i.end_min)}`);
+export const timeRange = (i) => (i.start_min === null ? "Any time" : `${toHHMM(i.start_min)} to ${toHHMM(i.end_min)}`);
+
+/** The colour class of an item. Daily tasks stay neutral unless given their own colour. */
+export const tint = (i) => (i.kind === "task" && i.color === "green" ? "c-grey" : `c-${i.color}`);
+
+/** A line between large quote marks. */
+export const quoteCard = (text, author, url) => h("figure", { class: "quote" },
+  h("span", { "aria-hidden": "true" }, "“"),
+  h("div", {}, h("blockquote", {}, text), author && h("figcaption", {},
+    url ? h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, author) : author)),
+  h("span", { "aria-hidden": "true" }, "”"));
 
 /** "Due today", "Overdue by 2 days", ... */
 export function dueText(due, today) {

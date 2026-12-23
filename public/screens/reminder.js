@@ -1,4 +1,4 @@
-import { api, h, run, say } from "../lib.js";
+import { api, h, quoteCard, run, say } from "../lib.js";
 import { NOTIFY_TEXT, notifyState, turnOn } from "../notify.js";
 
 const clock = (ms) => new Date(ms).toLocaleTimeString("en-IN", {
@@ -35,9 +35,11 @@ export async function reminderScreen(id, reload, focus) {
   const minutes = h("input", { id: "minutes", type: "number", inputMode: "numeric", min: 1, max: 720, step: 1, required: true, autofocus: focus === "snooze" });
   const minimum = () => act("/api/day/minimum", { date: r.today, itemId: t.id, done: true, note: note?.value }, () => "Minimum done. You did not miss twice.");
 
+  // A real quote is sent as: “line” Author
+  const [, line, author] = r.body.match(/^“(.*)” (.+)$/s) ?? [null, r.body];
   return [
     h("h1", {}, t?.title ?? (r.title || "Reminder")),
-    r.body && h("blockquote", { class: "quote" }, r.body),
+    line && quoteCard(line, author),
     !open && h("p", {}, isTest ? describe(r) : r.date !== r.today ? "That day is over." : r.status === "skipped" ? "Skipped for today." : "Nothing left to do here."),
     open && h("form", { class: "card", id: "r-form", onsubmit: run(async (e) => {
       if (e.submitter?.id === "r-min") return minimum();

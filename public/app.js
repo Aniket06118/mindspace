@@ -32,7 +32,6 @@ async function draw() {
   for (const a of document.querySelectorAll("#menu a")) {
     if (a.hash === `#${menu}`) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  document.body.classList.toggle("wide", name === "week");
   shownOn = istToday();
   shown = reminder && reminder.get("r") ? "reminder" : SCREENS[name] ? name : "today";
   loggedIn(true);

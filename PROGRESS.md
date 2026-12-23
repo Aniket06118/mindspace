@@ -17,7 +17,6 @@ What has been built, every decision taken, and what is open. Updated at the end 
 - Try steps 2 and 4 on the phone: a real reminder, a snooze and a skip.
 - LeetCode's slot is 18:00 to 19:00, but the DSA plan asks for about 2 hours a day until 10 January and 1.5 hours on Saturdays. Change the slot in Week, Edit timetable if you want.
 - The real end time of the Monday and Wednesday CV/DL lecture (18:00 is assumed). You can change it yourself in Week, Edit timetable.
-- Prototype screenshots, whenever you want the look changed. You said the UI can wait.
 
 ## Connect Claude
 
@@ -125,6 +124,14 @@ One earlier run failed: a notification had not arrived after 14 seconds. Old tes
 - **Bug found and fixed:** the cancellation of a class stayed on Today after the class was deleted.
 - Claude's docs were checked on 2026-12-23: key sign-in works on individual plans, and connectors also work in the mobile apps. The docs do not name Android.
 
+### 2026-12-24: new look from your design
+
+- Every screen restyled to "MindSpace design.html": dark and flat, Inter text, the quote in Instrument Serif between large quote marks, coloured tags, LeetCode as a table, Week as a table. It replaces the green look in the spec.
+- Only the pages in `public/` changed. The server, database, reminders and connector were not touched.
+- Screens your design does not show (timetable, reminder page, reminder test, login) use the same style.
+- Tested: 36 automated tests, 17 checks in Chrome at desktop and phone size on a separate test database.
+- Put online on 2026-12-24 and pushed to GitHub (https://github.com/Aniket06118/mindspace, public by your choice).
+
 ## Decisions
 
 | Decision | Why |
@@ -140,6 +147,10 @@ One earlier run failed: a notification had not arrived after 14 seconds. Old tes
 | A failed send is retried up to 5 times, one minute apart | Covers short outages |
 | An offline phone can still receive a reminder for 4 hours | Older ones are not useful |
 | Push services get the app's address as the contact, not your email | Privacy |
+| The dark design keeps what your mockup left out because the app needs it: a tick per LeetCode problem, a thin progress bar, daily tasks in Week, the reminder box, Install and Log out | You asked for no feature changes |
+| Daily tasks have grey tags unless given a colour other than green | As in your design |
+| Tapping anywhere on a row in Today ticks it | As in your design |
+| The home screen icon is still the green tick | Not part of the design |
 | Fonts are stored in the app | No requests to Google Fonts |
 | Times are stored in UTC and shown in Asia/Kolkata | Avoids day-change mistakes |
 

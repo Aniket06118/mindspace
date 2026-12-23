@@ -1,4 +1,4 @@
-import { api, fromHHMM, h, run, say, timeRange, toHHMM } from "../lib.js";
+import { api, fromHHMM, h, run, say, timeRange, tint, toHHMM } from "../lib.js";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const KINDS = { class: "Class", task: "Daily task", study: "Study block" };
@@ -21,12 +21,12 @@ export async function timetableScreen(_, reload) {
     h("h2", {}, "Semester"), semester,
     h("h2", {}, "Items"),
     h("p", { class: "muted" }, "Changes apply from today. Past days keep their record."),
-    h("ul", { class: "items" }, t.items.map((i) => {
-      const li = h("li", { class: `item c-${i.color}` },
-        h("div", { class: "what" }, h("strong", {}, i.title),
+    h("ul", { class: "items ruled" }, t.items.map((i) => {
+      const li = h("li", {}, h("div", { class: "line" },
+        h("div", { class: "what" }, h("strong", {}, h("span", { class: `tag ${tint(i)}` }, i.title)),
           h("span", { class: "muted" }, `${dayNames(i.days)}, ${timeRange(i)}${i.semester_only ? ", semester only" : ""}`),
           i.detail && h("span", { class: "muted" }, i.detail)),
-        h("button", { class: "link", onclick: () => li.replaceWith(h("li", {}, itemForm(i, t.colors, reload))) }, "Edit"));
+        h("button", { class: "link", onclick: () => li.replaceWith(h("li", {}, itemForm(i, t.colors, reload))) }, "Edit")));
       return li;
     })),
     h("h2", {}, "Add an item"), itemForm(null, t.colors, reload),

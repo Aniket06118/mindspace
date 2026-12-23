@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14261b">
+  <meta name="theme-color" content="#202020">
   <title>MindSpace</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon-192.png">
@@ -12,11 +12,11 @@
 </head>
 <body>
   <aside class="sidebar">
-    <p class="brand">MindSpace</p>
+    <p class="brand"><span aria-hidden="true">M</span>MindSpace</p>
     <nav id="menu" aria-label="Screens" hidden>
-      <a href="#today">Today</a>
-      <a href="#week">Week</a>
-      <a href="#backlog">Backlog</a>
+      <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z M8 9l2 2 4-4 M8 15h8"/></svg>Today</a>
+      <a href="#week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 4v4 M16 4v4"/></svg>Week</a>
+      <a href="#backlog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4z M4 13h5l1 3h4l1-3h5"/></svg>Backlog</a>
     </nav>
     <button id="install" class="quiet" hidden>Install app</button>
     <button id="logout" class="quiet" hidden>Log out</button>
